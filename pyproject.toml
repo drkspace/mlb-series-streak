@@ -1,0 +1,43 @@
+[project]
+name = "mlb-series-streak"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "pandas>=3.0.2",
+    "psycopg[binary,pool]>=3.3.4",
+    "tqdm>=4.67.3",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.20.2",
+    "pandas-stubs>=3.0.0.260204",
+    "ruff>=0.15.12",
+]
+
+[[tool.mypy.overrides]]
+module = ["pyretrosheet.*"]
+follow_untyped_imports = true
+
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "UP",
+    "B",
+    "SIM",
+    "I",
+    "S",
+    "PD"
+]
